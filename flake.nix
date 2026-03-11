@@ -7,6 +7,7 @@
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in rec {
       mah-jong = pkgs.callPackage ./package.nix {};
+      mah-jong-docker = (import ./docker-image.nix) pkgs mah-jong;
       default = mah-jong;
     };
   };
